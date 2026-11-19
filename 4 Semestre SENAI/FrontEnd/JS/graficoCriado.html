@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfico Loja de Eletronicos</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="graficoCriado.css">
+</head>
+
+<body>
+    <div class="container">
+        <canvas id="grafico"></canvas>
+    </div>
+    <script>
+        var meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"];
+        var faturamento = [12, 19, 3, 5, 2, 3];
+        const grafico = document.getElementById("grafico")
+        new Chart(grafico, {
+            type: 'line',
+            data: {
+                labels: meses,
+                datasets: [
+                    {
+                        label: "Faturamento (em milhares)",
+                        data: faturamento,
+                        backgroundColor: 'blue',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    beginAtZero: true
+                }
+            }
+        })
+    </script>
+</body>
+
+</html>
